@@ -1,0 +1,19 @@
+services:
+
+  web:
+    build: .
+    ports:
+      - "8085:80"
+    volumes:
+      - ./web:/var/www/html
+
+  db:
+    image: firebirdsql/firebird:5.0
+    environment:
+      ISC_PASSWORD: masterkey
+      FIREBIRD_DATABASE: biblioteca.fdb
+    volumes:
+      - firebird_data:/var/lib/firebird/data
+
+volumes:
+  firebird_data:
