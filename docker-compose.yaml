@@ -8,9 +8,9 @@ services:
       - ./web:/var/www/html
 
   db:
-    image: firebirdsql/firebird:5.0
+    image: firebirdsql/firebird:5
     environment:
-      ISC_PASSWORD: masterkey
+      FIREBIRD_ROOT_PASSWORD: masterkey
       FIREBIRD_DATABASE: biblioteca.fdb
     volumes:
       - firebird_data:/var/lib/firebird/data
