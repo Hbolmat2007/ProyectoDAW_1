@@ -6,6 +6,9 @@ services:
       - "8085:80"
     volumes:
       - ./web:/var/www/html
+    depends_on:
+      init:
+        condition: service_completed_successfully
 
   db:
     image: firebirdsql/firebird:5
@@ -14,6 +17,22 @@ services:
       FIREBIRD_DATABASE: biblioteca.fdb
     volumes:
       - firebird_data:/var/lib/firebird/data
+
+  init:
+    build: .
+    depends_on:
+      - db
+    volumes:
+      - ./database:/database:ro
+      - ./inicio:/inicio:ro
+    environment:
+      FIREBIRD_HOST: db
+      FIREBIRD_PORT: 3050
+      FIREBIRD_DB_PATH: /var/lib/firebird/data/biblioteca.fdb
+      FIREBIRD_USER: SYSDBA
+      FIREBIRD_PASSWORD: masterkey
+    command: ["php", "/inicio/inicio.php"]
+    restart: "no"
 
 volumes:
   firebird_data:
